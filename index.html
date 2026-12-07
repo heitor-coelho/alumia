@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alumia — Tecnologia que alumia</title>
+<meta name="description" content="Alumia: sites, sistemas, apps e automações sob medida. Desenvolvimento de software por Heitor Coelho, direto de Natal, a Cidade do Sol.">
+<meta property="og:title" content="Alumia — Tecnologia que alumia">
+<meta property="og:description" content="Software sob medida para qualquer negócio. Natal, RN.">
+<meta name="theme-color" content="#FFC93C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg stroke='%23FF9F1C' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M32 5v8M13 13l5.5 5.5M51 13l-5.5 5.5M4 34h7M60 34h-7'/%3E%3C/g%3E%3Cpath d='M14 44a18 18 0 0 1 36 0z' fill='%23FFB020'/%3E%3Crect x='6' y='48' width='52' height='5' rx='2.5' fill='%23F2552C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF8EC; --cream-2:#FFEFD6; --peach:#FFB36B;
+  --sun:#FFC93C; --amber:#FF9F1C; --ember:#F2552C; --deep:#2B1A12;
+  --ink:#2B1A12; --muted:#7A6152; --line:rgba(43,26,18,.1);
+  --radius:22px; --sec:80px;
+  --disp:"Bricolage Grotesque",Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--disp);line-height:1.04;letter-spacing:-.025em}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ember)}
+.eyebrow i{font-style:normal;opacity:.5;margin:0 .5em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:.9em 1.6em;border-radius:999px;font-weight:700;font-size:.97rem;border:0;cursor:pointer;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s,background .2s}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn:hover svg{transform:translateX(3px)}
+.btn-sun{background:linear-gradient(135deg,var(--sun),var(--amber) 55%,var(--ember));color:var(--deep);box-shadow:0 10px 30px -10px rgba(242,85,44,.6)}
+.btn-sun:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 40px -12px rgba(242,85,44,.75)}
+.btn-ghost{background:rgba(255,255,255,.75);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:#fff;transform:translateY(-3px)}
+.btn-dark{background:var(--deep);color:var(--cream)}
+.btn-dark:hover{transform:translateY(-3px);background:#000}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s,box-shadow .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(255,248,236,.88);backdrop-filter:blur(14px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.5rem;font-family:var(--disp);font-weight:800;font-size:1.55rem;letter-spacing:-.045em}
+.brand svg{width:34px;height:34px}
+.nav-links{display:flex;gap:.3rem;font-size:.92rem;font-weight:600;color:#5A3E2E}
+.nav-links a{padding:.5em .9em;border-radius:999px;transition:background .2s}
+.nav-links a:hover{background:rgba(255,159,28,.15);color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:.5rem}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;place-items:center}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;box-shadow:0 -6px 0 var(--ink),0 6px 0 var(--ink)}
+.mobile-menu{display:none}
+@media(max-width:860px){
+  .nav-links,.nav-cta{display:none}.burger{display:grid}
+  .mobile-menu{display:grid;position:fixed;top:68px;left:12px;right:12px;z-index:49;background:#fff;border-radius:20px;padding:10px;box-shadow:0 30px 60px -20px rgba(43,26,18,.35);transform:translateY(-12px);opacity:0;pointer-events:none;transition:.25s}
+  .mobile-menu.open{transform:none;opacity:1;pointer-events:auto}
+  .mobile-menu a{padding:14px 16px;border-radius:12px;font-weight:600}
+  .mobile-menu a:hover{background:var(--cream-2)}
+  .mobile-menu .btn{margin-top:6px}
+}
+
+/* HERO */
+.hero{position:relative;min-height:92vh;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(180deg,#FFF6E0 0%,#FFE7B8 45%,#FFD08A 75%,var(--peach) 100%)}
+.rays{position:absolute;left:50%;top:100%;width:240vmax;height:240vmax;transform:translate(-50%,-50%);pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.55) 0 3deg,transparent 3deg 10deg);
+  -webkit-mask:radial-gradient(circle,#000 8%,transparent 42%);mask:radial-gradient(circle,#000 8%,transparent 42%);animation:spin 160s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.sun{position:absolute;left:50%;bottom:-38vmin;width:76vmin;height:76vmin;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,#FFFBE8 0%,#FFE680 28%,var(--sun) 52%,var(--amber) 78%,var(--ember) 100%);
+  box-shadow:0 0 90px 30px rgba(255,201,60,.6),0 0 240px 120px rgba(255,170,60,.35);animation:rise 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translate(-50%,35%)}to{transform:translate(-50%,0)}}
+.glow{position:absolute;left:50%;top:38%;width:70vmax;height:40vmax;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.75),transparent);pointer-events:none}
+.horizon{position:absolute;left:0;right:0;bottom:0;height:12vh;background:linear-gradient(180deg,rgba(255,179,107,0),var(--peach) 90%);z-index:1;pointer-events:none}
+.hero-inner{position:relative;z-index:2;text-align:center;padding:110px 0 24vmin}
+.status{display:inline-flex;align-items:center;gap:.55em;font-size:.82rem;font-weight:600;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);padding:.45em 1em;border-radius:999px;backdrop-filter:blur(6px);color:#5A3E2E}
+.status b{width:8px;height:8px;border-radius:50%;background:#2DBE6C;box-shadow:0 0 0 0 rgba(45,190,108,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(45,190,108,0)}100%{box-shadow:0 0 0 0 rgba(45,190,108,0)}}
+.hero h1{font-size:clamp(3.1rem,8.8vw,7.2rem);font-weight:800;margin:.28em 0 .25em;color:var(--deep)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--amber),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:600px;margin:0 auto 1.8rem;font-size:clamp(1rem,1.5vw,1.18rem);color:#5A3E2E}
+.hero .ctas{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.fade-up{opacity:0;transform:translateY(16px);animation:fu .8s .3s ease forwards}
+.fade-up.d2{animation-delay:.45s}.fade-up.d3{animation-delay:.6s}.fade-up.d4{animation-delay:.75s}
+@keyframes fu{to{opacity:1;transform:none}}
+
+/* MARQUEE */
+.band{background:var(--ember);color:var(--cream);overflow:hidden;padding:18px 0;position:relative;z-index:2}
+.band-track{display:flex;width:max-content;animation:mq 30s linear infinite}
+.band-track span{font-family:var(--disp);font-weight:800;font-size:clamp(1.4rem,2.8vw,2.2rem);letter-spacing:-.02em;padding:0 .6em;white-space:nowrap;display:flex;align-items:center;gap:.6em}
+.band-track span::after{content:"";width:.7em;height:.7em;border-radius:50%;background:radial-gradient(circle,#FFF3B0,var(--sun));box-shadow:0 0 14px var(--sun)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{position:relative;padding:var(--sec) 0}
+.sec-head{max-width:700px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(2.1rem,4.4vw,3.4rem);font-weight:800;margin:.3em 0 .35em}
+.sec-head p{color:var(--muted);font-size:1.06rem}
+.sec-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.sec-row .sec-head{margin-bottom:0}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* MANIFESTO */
+.manifesto{padding:72px 0 64px}
+.manifesto .wrap{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start}
+@media(max-width:760px){.manifesto .wrap{grid-template-columns:1fr;gap:16px}}
+.manifesto .eyebrow{padding-top:.8em}
+.manifesto blockquote{font-family:var(--disp);font-size:clamp(1.55rem,3.2vw,2.55rem);font-weight:600;line-height:1.2;color:var(--deep)}
+.manifesto blockquote span{color:var(--ember)}
+
+/* SERVICES: color blocks */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.services{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.services{grid-template-columns:1fr}}
+.svc{position:relative;border-radius:26px;padding:26px 24px 24px;min-height:290px;display:flex;flex-direction:column;overflow:hidden;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.svc:hover{transform:translateY(-6px) rotate(-.6deg)}
+.svc .num{font-family:var(--disp);font-weight:800;font-size:.95rem;opacity:.7}
+.svc svg.big{width:64px;height:64px;margin:22px 0 auto}
+.svc h3{font-size:1.45rem;margin:22px 0 .35rem}
+.svc p{font-size:.95rem;opacity:.85}
+.svc::after{content:"";position:absolute;right:-60px;top:-60px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.18)}
+.s1{background:var(--sun);color:var(--deep)}
+.s2{background:var(--amber);color:var(--deep)}
+.s3{background:var(--ember);color:#FFF4E6}
+.s4{background:var(--deep);color:#FFEBD0}.s4::after{background:rgba(255,201,60,.12)}
+
+/* PROJECTS: carousel */
+#projetos{background:linear-gradient(180deg,var(--cream),var(--cream-2))}
+.car-ctrl{display:flex;align-items:center;gap:10px}
+.car-count{font-family:var(--disp);font-weight:800;font-size:1.1rem;min-width:64px;text-align:center}
+.car-count small{opacity:.4}
+.rbtn{width:52px;height:52px;border-radius:50%;border:0;background:var(--deep);color:var(--cream);display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
+.rbtn:hover{transform:scale(1.08);background:var(--ember)}
+.rbtn svg{width:20px;height:20px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.5em 1.1em;font-weight:600;font-size:.9rem;cursor:pointer;color:var(--muted);transition:.2s}
+.tab.on{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;scrollbar-width:none;padding-bottom:6px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;background:#fff;border-radius:30px;padding:28px;border:1px solid var(--line)}
+@media(max-width:900px){.slide{grid-template-columns:1fr;gap:22px;padding:16px}}
+.slide .info{padding-right:12px}
+.slide h3{font-size:clamp(2rem,3.6vw,3rem);margin:.3em 0 .4em}
+.slide p{color:var(--muted);font-size:1.02rem;margin-bottom:1rem}
+.slide ul{list-style:none;display:grid;gap:.5rem;margin-bottom:1.3rem;font-size:.96rem}
+.slide li{display:flex;gap:.6em;align-items:flex-start}
+.slide li::before{content:"";flex:none;width:18px;height:18px;margin-top:.15em;border-radius:50%;background:radial-gradient(circle,#FFF3B0 0 30%,var(--sun) 31% 60%,var(--amber) 61%)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.76rem;padding:.35em .8em;border-radius:999px;background:var(--cream-2);color:#6B4B38;font-weight:600}
+
+/* browser demo frame */
+.browser{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 30px 60px -30px rgba(43,26,18,.5)}
+.browser .top{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#F4EEE6;border-bottom:1px solid var(--line)}
+.browser .top i{width:10px;height:10px;border-radius:50%}
+.browser .top i:nth-child(1){background:#FF8A7A}.browser .top i:nth-child(2){background:#FFCB5C}.browser .top i:nth-child(3){background:#6FD38A}
+.browser .url{flex:1;margin-left:8px;font-size:.74rem;color:#9A8473;background:#fff;border-radius:7px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen{aspect-ratio:16/10.5;position:relative;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:360px;height:236px;transform-origin:0 0;transform:scale(var(--k,1));font-size:10px;line-height:1.35;overflow:hidden}
+.scroller{transition:transform 4s ease-in-out}
+.slide:hover .scroller{transform:translateY(-34%)}
+
+/* demo: TetoMed */
+.d-teto{background:#F5F8FC;color:#0E2A47;font-family:Inter,sans-serif}
+.d-teto .nv{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid #E4EBF3}
+.d-teto .lg{font-weight:700;font-size:12px;color:#0E5FA8}.d-teto .lg b{color:#14A38B}
+.d-teto .nv span{font-size:8px;color:#5B7088}
+.d-teto .hx{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;padding:16px 14px;background:linear-gradient(135deg,#0E5FA8,#0B3F73);color:#fff}
+.d-teto .hx h4{font-family:var(--disp);font-size:15px;line-height:1.1;margin:4px 0 6px}
+.d-teto .hx p{font-size:8px;opacity:.85}
+.d-teto .pill{display:inline-block;font-size:7px;background:rgba(255,255,255,.18);padding:2px 7px;border-radius:99px}
+.d-teto .fm{background:#fff;color:#0E2A47;border-radius:9px;padding:9px;display:grid;gap:5px;box-shadow:0 8px 20px -8px rgba(0,0,0,.4)}
+.d-teto .fm b{font-size:9px}
+.d-teto .in{height:14px;border:1px solid #D7E1EC;border-radius:5px;font-size:7px;color:#8DA0B5;padding:2px 5px}
+.d-teto .ck{font-size:6.5px;color:#5B7088;display:flex;gap:4px;align-items:center}.d-teto .ck i{width:7px;height:7px;border:1px solid #9AB;border-radius:2px;flex:none}
+.d-teto .bt{background:#14A38B;color:#fff;text-align:center;font-weight:600;font-size:8px;padding:5px;border-radius:5px}
+.d-teto .sx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px}
+.d-teto .sx div{background:#fff;border:1px solid #E4EBF3;border-radius:8px;padding:8px}
+.d-teto .sx em{font-style:normal;display:block;width:16px;height:16px;border-radius:5px;background:#E3F4F1;margin-bottom:5px}
+.d-teto .sx b{font-size:8.5px;display:block}.d-teto .sx span{font-size:7px;color:#5B7088}
+.d-teto .pr{margin:0 14px 14px;background:#E9F7F4;border:1px dashed #14A38B;border-radius:8px;padding:8px;font-size:8px;display:flex;justify-content:space-between;align-items:center}
+.d-teto .pr b{font-family:monospace;font-size:10px;color:#0E5FA8}
+
+/* demo: PGRS */
+.d-pgrs{background:#062a1f;color:#fff;font-family:Montserrat,Inter,sans-serif}
+.d-pgrs .nv{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
+.d-pgrs .lg{display:flex;align-items:center;gap:5px;font-weight:800;font-size:11px}.d-pgrs .lg i{width:16px;height:16px;border-radius:5px;background:#1fa463;display:grid;place-items:center;font-style:normal;color:#c6f24e;font-size:10px}
+.d-pgrs .cta{background:#c6f24e;color:#062a1f;font-weight:700;font-size:7.5px;padding:4px 9px;border-radius:99px}
+.d-pgrs .hx{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;padding:8px 14px 14px;align-items:center}
+.d-pgrs .bd{display:inline-block;font-size:6.5px;border:1px solid rgba(198,242,78,.4);color:#c6f24e;padding:2px 7px;border-radius:99px}
+.d-pgrs h4{font-size:15px;font-weight:800;line-height:1.08;margin:6px 0}.d-pgrs h4 span{color:#c6f24e}
+.d-pgrs p{font-size:7.5px;opacity:.75;margin-bottom:7px}
+.d-pgrs .btns{display:flex;gap:5px}.d-pgrs .btns b{font-size:7.5px;padding:4px 9px;border-radius:99px;background:#c6f24e;color:#062a1f}.d-pgrs .btns b+b{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}
+.d-pgrs .cyc{position:relative;aspect-ratio:1}
+.d-pgrs .cyc svg{width:100%;height:100%;animation:spin2 18s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.d-pgrs .core{position:absolute;inset:32%;border-radius:50%;background:#0e4d39;display:grid;place-items:center;text-align:center;font-size:6.5px;line-height:1.2}.d-pgrs .core b{display:block;font-size:9px;color:#c6f24e}
+.d-pgrs .mq{background:#c6f24e;color:#062a1f;font-weight:700;font-size:7.5px;padding:6px 14px;white-space:nowrap;overflow:hidden}
+.d-pgrs .sd{background:#f4f2ea;color:#17231d;padding:12px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.d-pgrs .sd h5{font-size:10px;line-height:1.15}.d-pgrs .sd h5 span{color:#12704a}
+.d-pgrs .py{display:grid;gap:3px;justify-items:center}.d-pgrs .py i{display:block;height:11px;border-radius:3px;background:#1fa463}
+
+/* demo: Síndico Conecta */
+.d-sind{background:#eef3f6;color:#0e2747;display:grid;grid-template-columns:62px 1fr;height:100%}
+.d-sind .sb{background:#0e2747;color:#cdd8e6;padding:10px 7px;font-size:7px;display:grid;align-content:start;gap:5px}
+.d-sind .sb .lg{color:#fff;font-weight:700;font-size:8.5px;margin-bottom:6px}.d-sind .sb .lg b{color:#c9a227}
+.d-sind .sb span{padding:4px 5px;border-radius:5px}.d-sind .sb span.on{background:#0f8b8d;color:#fff}
+.d-sind .mn{padding:10px 12px;overflow:hidden}
+.d-sind h4{font-family:var(--disp);font-size:13px;margin-bottom:2px}.d-sind .sub{font-size:7px;color:#5e6e85;margin-bottom:8px}
+.d-sind .al{background:#fcebd5;color:#a85b09;border-radius:6px;padding:5px 7px;font-size:7px;margin-bottom:8px}
+.d-sind .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:8px}
+.d-sind .kp div{background:#fff;border:1px solid #dce4ea;border-radius:7px;padding:5px 6px}
+.d-sind .kp b{display:block;font-size:12px;font-family:var(--disp)}.d-sind .kp span{font-size:6px;color:#5e6e85}
+.d-sind table{width:100%;border-collapse:collapse;background:#fff;border-radius:7px;overflow:hidden;font-size:7px}
+.d-sind th{text-align:left;font-weight:600;color:#5e6e85;padding:4px 6px;background:#f6f9fb}
+.d-sind td{padding:4px 6px;border-top:1px solid #eef2f5}
+.d-sind .st{font-size:6.3px;padding:1px 5px;border-radius:99px;font-weight:600}
+.d-sind .ok{background:#dff3e9;color:#14855a}.d-sind .wa2{background:#fcebd5;color:#a85b09}.d-sind .nv2{background:#ddf0ef;color:#0b7375}
+
+/* PROCESS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s;position:relative}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.steps{grid-template-columns:1fr}}
+.step{padding:24px 22px;background:#fff;border-radius:var(--radius);border:1px solid var(--line);transition:transform .3s}
+.step:hover{transform:translateY(-4px)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--disp);font-weight:800;font-size:2.5rem;display:block;margin-bottom:.15rem;
+  background:linear-gradient(180deg,var(--sun),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-size:1.22rem;margin-bottom:.35rem}.step p{color:var(--muted);font-size:.94rem}
+
+/* ABOUT */
+#sobre{background:var(--cream-2);overflow:hidden}
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:center}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:28px}}
+.portrait{aspect-ratio:4/5;max-height:480px;border-radius:30px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 112%,#FFFBE8,#FFE680 18%,var(--sun) 32%,var(--amber) 52%,#FFD7A8 76%,#FFF1DC)}
+.portrait .ph{position:absolute;top:16px;left:16px;font-size:.74rem;color:#7A4A2A;background:rgba(255,255,255,.75);padding:.35em .8em;border-radius:999px}
+.portrait .badge{position:absolute;right:16px;bottom:16px;background:var(--deep);color:var(--cream);border-radius:18px;padding:12px 16px;font-size:.82rem;line-height:1.3;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.portrait .badge b{display:block;font-family:var(--disp);font-size:1.15rem;color:var(--sun)}
+.about h2{font-size:clamp(2.1rem,4.2vw,3.2rem);margin:.3em 0 .45em}
+.about p{color:#5A3E2E;margin-bottom:.9rem;font-size:1.04rem}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:2.2rem;margin-top:1.5rem}
+.facts b{display:block;font-family:var(--disp);font-size:2rem;color:var(--ember);line-height:1.1}
+.facts span{font-size:.84rem;color:var(--muted)}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
+@media(max-width:900px){.faq-grid{grid-template-columns:1fr;gap:10px}}
+details{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:10px;transition:box-shadow .2s}
+details[open]{box-shadow:0 18px 40px -24px rgba(242,85,44,.45)}
+summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;font-size:1.02rem;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--cream-2);color:var(--ember);font-size:1.2rem;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg);background:var(--sun);color:var(--deep)}
+details p{padding:0 22px 18px;color:var(--muted)}
+
+/* CONTACT */
+.contact{background:linear-gradient(180deg,var(--cream) 0%,#FFD08A 45%,var(--peach) 80%,#FF9A5A 100%);overflow:hidden}
+.contact::after{content:"";position:absolute;right:-18vmin;top:-14vmin;width:60vmin;height:60vmin;border-radius:50%;background:radial-gradient(circle,#FFFBE8,var(--sun) 45%,transparent 70%);opacity:.85;pointer-events:none}
+.contact-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
+.contact h2{font-size:clamp(2.3rem,4.8vw,3.8rem);margin:.3em 0 .35em}
+.contact .lead{color:#5A3E2E;font-size:1.06rem;margin-bottom:1.5rem;max-width:440px}
+.clinks{display:grid;gap:10px;max-width:420px}
+.clink{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:16px;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.95);transition:background .2s,transform .2s;word-break:break-all}
+.clink:hover{background:#fff;transform:translateX(4px)}
+.clink .ci{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--cream-2);color:var(--ember)}
+.clink svg{width:20px;height:20px}
+.clink small{display:block;color:var(--muted);font-size:.76rem}
+form{background:#fff;border-radius:26px;padding:28px;display:grid;gap:14px;box-shadow:0 30px 60px -30px rgba(160,60,10,.45)}
+form h3{font-size:1.4rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}form{padding:20px}}
+label{display:grid;gap:5px;font-size:.84rem;font-weight:600;color:#5A3E2E}
+label .opt{color:var(--muted);font-weight:400}
+input,select,textarea{font:inherit;font-weight:400;color:var(--ink);background:#FFFBF4;border:1px solid #EBDCC6;border-radius:12px;padding:.78em .95em;outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,159,28,.18)}
+textarea{min-height:110px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.form-msg{font-size:.92rem;padding:.85em 1em;border-radius:12px;display:none}
+.form-msg.ok{display:block;background:#E8F7EC;border:1px solid #9AD8AA}
+.form-msg.warn{display:block;background:#FFF3DC;border:1px solid #FFC97A}
+.form-msg a{font-weight:700;text-decoration:underline}
+.small{font-size:.78rem;color:var(--muted);text-align:center}
+
+/* FOOTER */
+footer{background:var(--deep);color:#F2DCC0;padding:56px 0 24px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+@media(max-width:760px){.f-grid{grid-template-columns:1fr;gap:28px}}
+footer .brand{color:#fff;font-size:1.6rem;margin-bottom:.6rem}
+footer p{font-size:.95rem;opacity:.8;max-width:340px}
+footer h4{font-family:var(--disp);font-size:1rem;color:var(--sun);margin-bottom:.8rem}
+footer ul{list-style:none;display:grid;gap:.45rem;font-size:.95rem}
+footer ul a{opacity:.85;transition:opacity .2s,color .2s}
+footer ul a:hover{opacity:1;color:var(--sun)}
+.f-bottom{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.85rem;opacity:.7}
+
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 12px 30px -8px rgba(0,0,0,.35);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.wa:hover{transform:scale(1.1)}.wa svg{width:30px;height:30px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.fade-up{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gSun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD84D"/><stop offset=".6" stop-color="#FF9F1C"/><stop offset="1" stop-color="#F2552C"/>
+    </linearGradient>
+    <symbol id="logo" viewBox="0 0 64 64">
+      <g stroke="url(#gSun)" stroke-width="4.5" stroke-linecap="round">
+        <line x1="32" y1="5" x2="32" y2="13"/>
+        <line x1="13" y1="13" x2="18.5" y2="18.5"/><line x1="51" y1="13" x2="45.5" y2="18.5"/>
+        <line x1="4" y1="34" x2="11" y2="34"/><line x1="60" y1="34" x2="53" y2="34"/>
+      </g>
+      <path d="M14 44a18 18 0 0 1 36 0z" fill="url(#gSun)"/>
+      <rect x="6" y="48" width="52" height="4.5" rx="2.25" fill="#F2552C"/>
+      <rect x="16" y="56" width="32" height="4" rx="2" fill="#FF9F1C" opacity=".7"/>
+    </symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Alumia, início"><svg><use href="#logo"/></svg>alumia</a>
+    <div class="nav-links">
+      <a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a>
+    </div>
+    <div class="nav-right">
+      <a href="#contato" class="btn btn-sun nav-cta" style="padding:.65em 1.25em;font-size:.9rem">Vamos conversar</a>
+      <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mmenu">
+  <a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#processo">Processo</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a>
+  <a href="#contato" class="btn btn-sun">Vamos conversar</a>
+</div>
+
+<header class="hero" id="top">
+  <div class="glow"></div>
+  <div class="rays"></div>
+  <div class="sun"></div>
+  <div class="horizon"></div>
+  <div class="hero-inner wrap">
+    <div class="fade-up"><span class="status"><b></b>Disponível para novos projetos</span></div>
+    <h1 class="fade-up d2">Tecnologia<br>que <em>alumia.</em></h1>
+    <p class="lead fade-up d3">Sites, sistemas, apps e automações sob medida pra qualquer negócio. Feitos com cuidado, entregues com boa energia, direto da Cidade do Sol.</p>
+    <div class="ctas fade-up d4">
+      <a href="#contato" class="btn btn-sun">Quero tirar minha ideia do papel <svg><use href="#i-arrow"/></svg></a>
+      <a href="#projetos" class="btn btn-ghost">Ver projetos</a>
+    </div>
+  </div>
+</header>
+
+<div class="band" aria-hidden="true">
+  <div class="band-track">
+    <span>Sites</span><span>Sistemas sob medida</span><span>Apps</span><span>Automação</span><span>Integração com WhatsApp</span><span>Inteligência artificial</span><span>Painéis</span>
+    <span>Sites</span><span>Sistemas sob medida</span><span>Apps</span><span>Automação</span><span>Integração com WhatsApp</span><span>Inteligência artificial</span><span>Painéis</span>
+  </div>
+</div>
+
+<section class="manifesto">
+  <div class="wrap reveal">
+    <div class="eyebrow">Por que Alumia</div>
+    <blockquote>No Nordeste, a gente diz <span>“alumiar”</span> quando quer trazer luz pra onde está escuro. É isso que eu faço com tecnologia: pego o problema que tira teu sono e <span>clareio o caminho</span> até ele virar solução.</blockquote>
+  </div>
+</section>
+
+<section id="servicos" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">O que eu faço</div>
+      <h2>Do rascunho ao sistema no ar.</h2>
+      <p>Clínica, escritório, condomínio, indústria ou startup. Se tem um processo que pode ser melhor, dá pra construir.</p>
+    </div>
+    <div class="services">
+      <div class="svc s1 reveal"><span class="num">01</span><svg class="big" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="52" height="36" rx="6"/><path d="M22 56h20M32 46v10M6 20h52"/></svg><h3>Sites & landing pages</h3><p>Rápidos, bonitos e feitos pra transformar visita em cliente.</p></div>
+      <div class="svc s2 reveal"><span class="num">02</span><svg class="big" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="48" rx="6"/><path d="M6 22h52M22 22v34M30 32h20M30 42h14"/></svg><h3>Sistemas sob medida</h3><p>Painéis, CRMs e plataformas no jeito que teu negócio funciona.</p></div>
+      <div class="svc s3 reveal"><span class="num">03</span><svg class="big" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="4" width="28" height="56" rx="6"/><path d="M28 50h8"/></svg><h3>Apps</h3><p>Aplicativos e PWAs pra levar teu serviço pro bolso do cliente.</p></div>
+      <div class="svc s4 reveal"><span class="num">04</span><svg class="big" viewBox="0 0 64 64" fill="none" stroke="#FFC93C" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M36 4 12 36h18l-4 24 26-34H34z"/></svg><h3>Automação & IA</h3><p>WhatsApp, e-mail, APIs e inteligência artificial trabalhando por ti.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="sec-row">
+      <div class="sec-head reveal">
+        <div class="eyebrow">Projetos</div>
+        <h2>Coisas que já ganharam luz.</h2>
+        <p>Passa o mouse na tela pra rolar a página de cada projeto.</p>
+      </div>
+      <div class="car-ctrl reveal">
+        <button class="rbtn" id="prev" aria-label="Projeto anterior"><svg style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+        <div class="car-count" id="count">01 <small>/ 03</small></div>
+        <button class="rbtn" id="next" aria-label="Próximo projeto"><svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="tabs reveal" id="tabs">
+      <button class="tab on" data-i="0">TetoMed</button><button class="tab" data-i="1">PGRS</button><button class="tab" data-i="2">Síndico Conecta</button>
+    </div>
+    <div class="track reveal" id="track" tabindex="0" aria-label="Projetos">
+
+      <article class="slide">
+        <div class="browser">
+          <div class="top"><i></i><i></i><i></i><span class="url">tetomed.com.br</span></div>
+          <div class="screen"><div class="stage d-teto"><div class="scroller">
+            <div class="nv"><span class="lg">Teto<b>Med</b></span><span>Como funciona · Direitos · Contato</span></div>
+            <div class="hx">
+              <div><span class="pill">Para médicos</span><h4>Teus direitos previdenciários, explicados com clareza.</h4><p>Informação séria, sem promessa de resultado. Um especialista te atende pelo WhatsApp.</p></div>
+              <div class="fm"><b>Fale com um especialista</b><div class="in">Nome</div><div class="in">WhatsApp</div><div class="in">UF</div><div class="ck"><i></i>Autorizo o contato pelo WhatsApp</div><div class="bt">Quero ser atendido</div></div>
+            </div>
+            <div class="sx"><div><em></em><b>Informação</b><span>Conteúdo educativo revisado</span></div><div><em></em><b>Atendimento</b><span>Direto com o escritório</span></div><div><em></em><b>Segurança</b><span>Dados protegidos (LGPD)</span></div></div>
+            <div class="pr"><span>Teu protocolo de atendimento</span><b>TM-4821</b></div>
+            <div class="sx"><div><em></em><b>1. Preencha</b><span>Nome, WhatsApp e UF</span></div><div><em></em><b>2. Receba</b><span>Teu protocolo na hora</span></div><div><em></em><b>3. Converse</b><span>Pelo WhatsApp</span></div></div>
+          </div></div></div>
+        </div>
+        <div class="info">
+          <div class="eyebrow">Plataforma web<i>·</i>Saúde</div>
+          <h3>TetoMed</h3>
+          <p>Captação ética para médicos que roda sozinha: o visitante preenche, recebe um protocolo e cai direto no WhatsApp do escritório.</p>
+          <ul><li>Protocolo automático e encaminhamento pro WhatsApp</li><li>E-mail instantâneo do lead pro escritório</li><li>Consentimento LGPD e login com verificação em duas etapas</li></ul>
+          <div class="chips"><span class="chip">Next.js</span><span class="chip">Django</span><span class="chip">PostgreSQL</span><span class="chip">RabbitMQ</span><span class="chip">Docker</span></div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="browser">
+          <div class="top"><i></i><i></i><i></i><span class="url">pgrs · gestão de resíduos</span></div>
+          <div class="screen"><div class="stage d-pgrs"><div class="scroller">
+            <div class="nv"><span class="lg"><i>↻</i>PGRS</span><span class="cta">Fazer meu PGRS</span></div>
+            <div class="hx">
+              <div><span class="bd">Lei 12.305 · PNRS</span><h4>O PGRS da sua <span>indústria</span> sem complicação.</h4><p>Você preenche um formulário simples. A gente classifica e entrega o plano pronto pro órgão ambiental.</p><div class="btns"><b>Começar meu PGRS →</b><b>Entender</b></div></div>
+              <div class="cyc"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.15)" stroke-dasharray="2 4"/><path d="M50 18a32 32 0 0 1 27.7 16" fill="none" stroke="#c6f24e" stroke-width="5" stroke-linecap="round"/><path d="M77.7 66A32 32 0 0 1 50 82" fill="none" stroke="#7ed6a2" stroke-width="5" stroke-linecap="round"/><path d="M22.3 66a32 32 0 0 1 0-32" fill="none" stroke="#1fa463" stroke-width="5" stroke-linecap="round"/></svg><div class="core"><div>Destinação<b>correta</b></div></div></div>
+            </div>
+            <div class="mq">Lei 12.305/2010 · NBR 10.004/2024 · CONAMA 275 · IN IBAMA 13/2012 · Decreto 10.936</div>
+            <div class="sd"><div><h5>O documento que mostra que sua empresa <span>cuida do que descarta.</span></h5></div><div class="py"><i style="width:40%"></i><i style="width:55%;opacity:.9"></i><i style="width:70%;opacity:.8"></i><i style="width:85%;opacity:.7"></i><i style="width:100%;opacity:.6"></i></div></div>
+          </div></div></div>
+        </div>
+        <div class="info">
+          <div class="eyebrow">Plataforma web<i>·</i>Meio ambiente</div>
+          <h3>PGRS</h3>
+          <p>O Plano de Gerenciamento de Resíduos Sólidos 100% online, do formulário ao documento pronto pro órgão ambiental.</p>
+          <ul><li>Consulta à Lista Brasileira de Resíduos do IBAMA</li><li>Formulário guiado e área do cliente com pagamento</li><li>Painel de auditoria para os biólogos responsáveis</li></ul>
+          <div class="chips"><span class="chip">Next.js 16</span><span class="chip">Supabase</span><span class="chip">TypeScript</span><span class="chip">LGPD</span></div>
+        </div>
+      </article>
+
+      <article class="slide">
+        <div class="browser">
+          <div class="top"><i></i><i></i><i></i><span class="url">síndico conecta · painel</span></div>
+          <div class="screen"><div class="stage"><div class="d-sind">
+            <div class="sb"><span class="lg">Síndico <b>Conecta</b></span><span class="on">Painel</span><span>Encomendas</span><span>Comunicados</span><span>Moradores</span><span>Comunidade</span><span>WhatsApp</span></div>
+            <div class="mn">
+              <h4>Visão do dia</h4><div class="sub">Residencial Ponta Negra · quarta, 25 nov</div>
+              <div class="al">⚠ Precisa de você: 2 cadastros aguardando aprovação</div>
+              <div class="kp"><div><b>23</b><span>Recebidas hoje</span></div><div><b>38s</b><span>Da foto ao WhatsApp</span></div><div><b>17</b><span>Retiradas hoje</span></div><div><b>6</b><span>Na portaria</span></div></div>
+              <table><tr><th>Apto</th><th>Morador</th><th>Loja</th><th>Chegou</th><th>Situação</th></tr>
+                <tr><td>1202</td><td>Ana L.</td><td>Mercado Livre</td><td>14:32</td><td><span class="st ok">Avisado</span></td></tr>
+                <tr><td>804</td><td>Carlos M.</td><td>Amazon</td><td>14:10</td><td><span class="st ok">Avisado</span></td></tr>
+                <tr><td>301</td><td>Júlia S.</td><td>Shopee</td><td>13:55</td><td><span class="st nv2">Retirada</span></td></tr>
+                <tr><td>1504</td><td>Pedro A.</td><td>Correios</td><td>13:21</td><td><span class="st wa2">Sem aviso</span></td></tr>
+              </table>
+            </div>
+          </div></div></div>
+        </div>
+        <div class="info">
+          <div class="eyebrow">App PWA<i>·</i>Condomínios</div>
+          <h3>Síndico Conecta</h3>
+          <p>A portaria fotografa a encomenda, a IA lê a etiqueta e o morador é avisado no WhatsApp em segundos.</p>
+          <ul><li>Leitura de etiqueta com inteligência artificial</li><li>Aviso automático no WhatsApp do morador</li><li>Vários condomínios, com comunicados e comunidade</li></ul>
+          <div class="chips"><span class="chip">Next.js</span><span class="chip">Supabase + RLS</span><span class="chip">IA</span><span class="chip">WhatsApp</span><span class="chip">PWA</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Como eu trabalho</div>
+      <h2>Simples, transparente e lado a lado.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Escuta</h3><p>Uma conversa sem pressa pra entender teu negócio e o que é sucesso pra ti.</p></div>
+      <div class="step reveal"><h3>Desenho</h3><p>Proposta clara com escopo, prazo e valor. Sem letra miúda.</p></div>
+      <div class="step reveal"><h3>Construção</h3><p>Entregas curtas e frequentes. Tu vê o projeto ganhando forma.</p></div>
+      <div class="step reveal"><h3>Luz no ar</h3><p>Publicação, treinamento e suporte. Eu não sumo depois da entrega.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap about">
+    <div class="portrait reveal">
+      <span class="ph">sua foto aqui</span>
+      <div class="badge"><b>Natal, RN</b>a Cidade do Sol</div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Quem alumia</div>
+      <h2>Prazer, Heitor Coelho.</h2>
+      <p>Sou pernambucano, moro em Natal, a Cidade do Sol, e passo os dias construindo software pra empresas de todo tipo. Gosto de gente, de problema difícil e de entregar coisa bem feita.</p>
+      <p>A Alumia nasceu desse jeito de trabalhar: a técnica de quem leva código a sério com a energia boa de quem acredita que tecnologia serve pra facilitar a vida das pessoas. Aqui tu fala direto com quem constrói.</p>
+      <div class="facts">
+        <div><b>3+</b><span>Produtos no ar</span></div>
+        <div><b>360°</b><span>Front, back e infra</span></div>
+        <div><b>1:1</b><span>Atendimento direto</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="duvidas">
+  <div class="wrap faq-grid">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Dúvidas</div>
+      <h2>Perguntas que sempre aparecem.</h2>
+      <p>Não achou a tua? Me chama no WhatsApp.</p>
+    </div>
+    <div class="reveal">
+      <details open><summary>Quanto custa um projeto?</summary><p>Depende do tamanho e da complexidade. Depois da primeira conversa eu te mando uma proposta com escopo, prazo e valor fechados, sem surpresa no meio do caminho.</p></details>
+      <details><summary>Quanto tempo leva?</summary><p>Uma landing page fica pronta em poucos dias. Sistemas e apps costumam levar de algumas semanas a poucos meses, sempre com entregas parciais pra tu acompanhar.</p></details>
+      <details><summary>Atende empresa de qualquer ramo e de qualquer lugar?</summary><p>Sim. Já construí pra saúde, meio ambiente e condomínios. O trabalho é 100% online, então atendo de Natal pro Brasil inteiro.</p></details>
+      <details><summary>E depois que o projeto fica pronto?</summary><p>Eu publico, treino tua equipe e continuo por perto. Dá pra fechar um plano de suporte e evolução mensal.</p></details>
+      <details><summary>Eu só tenho uma ideia. Serve?</summary><p>Serve demais. A gente começa conversando e eu te ajudo a transformar a ideia num plano que cabe no teu bolso.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Contato</div>
+      <h2>Bora clarear<br>tua ideia?</h2>
+      <p class="lead">Me conta o que tu precisa. Eu respondo em até 1 dia útil com os próximos passos.</p>
+      <div class="clinks">
+        <a class="clink" href="https://wa.me/5581995250647?text=Ol%C3%A1%20Heitor!%20Vim%20pelo%20site%20da%20Alumia%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener"><span class="ci"><svg><use href="#i-wa"/></svg></span><div><small>WhatsApp</small>(81) 99525-0647</div></a>
+        <a class="clink" href="mailto:heitor.santosprog@gmail.com"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><small>E-mail</small>heitor.santosprog@gmail.com</div></a>
+        <div class="clink"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Base</small>Natal, RN · atendo todo o Brasil</div></div>
+      </div>
+    </div>
+    <form id="form" class="reveal" novalidate>
+      <h3>Me conta tua ideia</h3>
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+      <div class="two">
+        <label>Nome<input name="nome" required placeholder="Como posso te chamar?"></label>
+        <label>E-mail<input name="email" type="email" required placeholder="voce@empresa.com"></label>
+      </div>
+      <div class="two">
+        <label><span>WhatsApp <span class="opt">(opcional)</span></span><input name="whatsapp" inputmode="tel" placeholder="(84) 9 ..."></label>
+        <label>Tipo de projeto<select name="tipo"><option>Site / landing page</option><option>Sistema sob medida</option><option>App</option><option>Automação / IA</option><option>Ainda não sei</option></select></label>
+      </div>
+      <label>Orçamento estimado<select name="orcamento"><option>Ainda não defini</option><option>Até R$ 5 mil</option><option>R$ 5 a 15 mil</option><option>R$ 15 a 40 mil</option><option>Acima de R$ 40 mil</option></select></label>
+      <label>Sobre o projeto<textarea name="mensagem" required placeholder="Qual problema tu quer resolver? Tem prazo?"></textarea></label>
+      <div class="form-msg" id="formMsg" role="status"></div>
+      <button class="btn btn-sun" type="submit" id="sendBtn">Enviar mensagem <svg><use href="#i-arrow"/></svg></button>
+      <p class="small">Teus dados são usados só pra te responder.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#top" class="brand"><svg><use href="#logo"/></svg>alumia</a>
+        <p>Tecnologia que alumia. Software sob medida por Heitor Santos dos Anjos Coelho, direto da Cidade do Sol.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul><li><a href="#servicos">Serviços</a></li><li><a href="#projetos">Projetos</a></li><li><a href="#processo">Processo</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+      </div>
+      <div>
+        <h4>Fale comigo</h4>
+        <ul><li><a href="https://wa.me/5581995250647" target="_blank" rel="noopener">WhatsApp ↗</a></li><li><a href="mailto:heitor.santosprog@gmail.com">E-mail</a></li><li><a href="#contato">Formulário</a></li></ul>
+      </div>
+    </div>
+    <div class="f-bottom"><span>© <span id="yr"></span> Alumia. Todos os direitos reservados.</span><span>Feito com luz em Natal, RN ☀</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5581995250647?text=Ol%C3%A1%20Heitor!%20Vim%20pelo%20site%20da%20Alumia." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+const EMAIL = "heitor.santosprog@gmail.com";
+const WA = "5581995250647";
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// nav
+const nav = document.getElementById('nav'), burger = document.getElementById('burger'), mm = document.getElementById('mmenu');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30), {passive:true});
+burger.addEventListener('click', () => { const o = mm.classList.toggle('open'); burger.setAttribute('aria-expanded', o); nav.classList.add('scrolled'); });
+mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
+
+// reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+
+// demos: escala as telas pro tamanho do card
+const fit = () => document.querySelectorAll('.screen').forEach(s => s.querySelector('.stage').style.setProperty('--k', s.clientWidth / 360));
+addEventListener('resize', fit); fit();
+
+// carrossel
+const track = document.getElementById('track'), slides = [...track.children], tabs = [...document.querySelectorAll('.tab')], count = document.getElementById('count');
+let cur = 0;
+const go = i => { cur = (i + slides.length) % slides.length; track.scrollTo({left: slides[cur].offsetLeft - track.offsetLeft, behavior:'smooth'}); };
+const sync = () => {
+  const i = Math.round(track.scrollLeft / (slides[0].offsetWidth + 20));
+  cur = i; tabs.forEach((t, k) => t.classList.toggle('on', k === i));
+  count.innerHTML = '0' + (i + 1) + ' <small>/ 0' + slides.length + '</small>';
+};
+track.addEventListener('scroll', () => { clearTimeout(track._t); track._t = setTimeout(sync, 60); }, {passive:true});
+document.getElementById('prev').onclick = () => go(cur - 1);
+document.getElementById('next').onclick = () => go(cur + 1);
+tabs.forEach(t => t.onclick = () => go(+t.dataset.i));
+track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
+
+// formulário (FormSubmit: na 1ª mensagem chega um e-mail pedindo pra ativar)
+const form = document.getElementById('form'), msg = document.getElementById('formMsg'), btn = document.getElementById('sendBtn');
+const show = (cls, html) => { msg.className = 'form-msg ' + cls; msg.innerHTML = html; };
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!form.nome.value.trim() || !/^\S+@\S+\.\S+$/.test(form.email.value) || !form.mensagem.value.trim()) return show('warn', 'Preenche nome, e-mail e a mensagem, por favor.');
+  const d = Object.fromEntries(new FormData(form));
+  const waText = encodeURIComponent(`Olá Heitor! Sou ${d.nome} (${d.email}). Projeto: ${d.tipo}. Orçamento: ${d.orcamento}.\n\n${d.mensagem}`);
+  const waLink = `<a href="https://wa.me/${WA}?text=${waText}" target="_blank" rel="noopener">mandar pelo WhatsApp</a>`;
+  btn.disabled = true; btn.firstChild.textContent = 'Enviando… ';
+  try {
+    const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'},
+      body: JSON.stringify({...d, _subject:`Novo contato pela Alumia: ${d.nome}`, _template:'table', _captcha:'false'})});
+    const j = await r.json();
+    if (String(j.success) !== 'true') throw 0;
+    form.reset(); show('ok', 'Mensagem recebida! Te respondo em até 1 dia útil. ☀');
+  } catch {
+    show('warn', `Não consegui enviar por aqui. Que tal ${waLink}? Já vai com tudo preenchido.`);
+  } finally { btn.disabled = false; btn.firstChild.textContent = 'Enviar mensagem '; }
+});
+</script>
+</body>
+</html>
